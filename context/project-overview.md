@@ -1,9 +1,8 @@
-# [Project Name]
+# PortFolio
 
 ## Overview
 
-[One paragraph describing what this application does,
-who it's for, and what problem it solves.]
+A portfolio website for Harsh that presents two professional profiles with equal weight: web developer (MERN) and designer. It lets recruiters, hiring managers and clients see his projects from both disciplines in one shareable place, replacing links scattered across separate platforms. The site itself demonstrates his ability to design an interface and also build it.
 
 ## Goals
 

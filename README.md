@@ -1,3 +1,52 @@
+# Harsh Sharma, portfolio
+
+## Add a project
+
+The easy way: run this and answer the questions. It copies your file into the right folder and updates the list.
+
+```bash
+npm run add
+```
+
+By hand: put the file in a folder inside `public/projects`, then add a few lines to `content/projects.json`.
+
+| Folder | Shows up in |
+| --- | --- |
+| `posters/` | Posters, on the washing line |
+| `videos/` | Video. Add an image with the same name to use it as the cover. |
+| `logos/` | Logos. The section appears with the first logo. |
+| `social/set-name/` | Social media. One folder is one set of posts, shown in file name order. A set of seven gets a big cover. |
+| `photos/set-name/` | Mobile photography. One folder is one set of photos, shown in file name order. Save them about 1800 pixels wide. |
+| `developer/` | Screenshots for developer projects |
+
+A poster only needs its location:
+
+```json
+{ "type": "designer", "location": "posters/my-poster.png" }
+```
+
+Add `name`, `about` and `tools` to tell people more about it.
+
+A developer project:
+
+```json
+{
+  "type": "developer",
+  "name": "Food App",
+  "about": "What it does and who it is for.",
+  "stack": ["React", "Express", "MongoDB"],
+  "language": "JavaScript",
+  "link": "https://example.com",
+  "screenshot": "developer/food-app.png"
+}
+```
+
+`link` and `screenshot` are optional. Projects appear in the same order as the list. If you add images to a `social/` or `photos/` folder that is already on the site, save `content/projects.json` again to see them while `npm run dev` is running.
+
+Your email, social links and skill levels are in `content/site.ts`.
+
+## About the setup
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

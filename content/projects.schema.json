@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portfolio projects",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "projects": {
+      "type": "array",
+      "description": "Shown on the site in this order, so put the best work first.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": ["developer", "designer"],
+            "description": "Which side of the site it belongs to."
+          }
+        },
+        "if": { "properties": { "type": { "const": "developer" } } },
+        "then": {
+          "required": ["name", "about", "stack", "language"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {},
+            "name": { "type": "string", "description": "Name of the website or app." },
+            "about": { "type": "string", "description": "What it does and who it is for, in one or two lines." },
+            "stack": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Frameworks and tools, for example [\"React\", \"Express\", \"MongoDB\"]."
+            },
+            "language": { "type": "string", "description": "For example \"JavaScript\" or \"TypeScript and CSS\"." },
+            "link": { "type": "string", "description": "Optional. Live site or GitHub link." },
+            "screenshot": {
+              "type": "string",
+              "description": "Optional. File inside public/projects, for example \"developer/food-app.png\"."
+            }
+          }
+        },
+        "else": {
+          "required": ["location"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {},
+            "location": {
+              "type": "string",
+              "pattern": "^(posters|videos|logos|social|photos)/.+",
+              "description": "Path inside public/projects. The folder decides the section: \"posters/name.png\", \"videos/name.mp4\", \"logos/name.svg\", or a whole folder of images, \"social/set-name\" or \"photos/set-name\"."
+            },
+            "name": { "type": "string", "description": "Optional. Taken from the file name if left out." },
+            "about": { "type": "string", "description": "Optional. One line about the work." },
+            "tools": { "type": "string", "description": "Optional. For example \"Photoshop and Illustrator\"." }
+          }
+        }
+      }
+    }
+  },
+  "required": ["projects"]
+}

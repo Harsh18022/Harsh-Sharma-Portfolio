@@ -1,0 +1,65 @@
+{
+  "$schema": "./projects.schema.json",
+  "projects": [
+    {
+      "type": "developer",
+      "name": "This portfolio",
+      "about": "One site with two moods: a quiet side for code and a playful side for design. Built with server-rendered React and plain CSS animation, so it stays light.",
+      "stack": [
+        "Next.js",
+        "React"
+      ],
+      "language": "TypeScript and CSS",
+      "link": "/",
+      "screenshot": "developer/portfolio.webp"
+    },
+    {
+      "type": "designer",
+      "location": "social/matcha-cafe",
+      "name": "Matcha café",
+      "about": "Nine Instagram posts. One blue, a heavy script and black and white portraits hold the set together, so the green of the drinks stands out.",
+      "tools": "Photoshop and Illustrator"
+    },
+    {
+      "type": "designer",
+      "location": "social/one-small-bug",
+      "name": "One small bug",
+      "about": "Seven-slide carousel in Hinglish. One developer, one missing semicolon, sixteen hours. The room changes color as the day goes wrong.",
+      "tools": "Claude"
+    },
+    {
+      "type": "designer",
+      "location": "posters/spotify-just-chill.webp",
+      "name": "Spotify, Just Chill",
+      "about": "Painted headphones and hand-lettered type on blue"
+    },
+    {
+      "type": "designer",
+      "location": "posters/new-collection.webp",
+      "about": "Red and blue trainers breaking out of a white frame"
+    },
+    {
+      "type": "designer",
+      "location": "posters/need-speed.webp",
+      "about": "Neon green running shoe on a dark background"
+    },
+    {
+      "type": "designer",
+      "location": "videos/ayuvya-diabo-plus.mp4",
+      "name": "Ayuvya Diabo Plus Shot",
+      "about": "Vertical product ad, 32 seconds"
+    },
+    {
+      "type": "designer",
+      "location": "videos/vegeta-vs-jiren.mp4",
+      "name": "Vegeta vs Jiren",
+      "about": "Animated story short, 42 seconds"
+    },
+    {
+      "type": "designer",
+      "location": "photos/nature",
+      "name": "Big skies and small things",
+      "about": "Mountains, sunsets, flowers and insects, all shot on my phone."
+    }
+  ]
+}

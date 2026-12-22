@@ -5,33 +5,40 @@ change.
 
 ## Current Phase
 
-- [e.g. Not started / In progress / Complete]
-
-## Current Goal
-
-- [What you are building right now]
+- Second design (soft) complete, waiting for real content
 
 ## Completed
 
-- None yet.
-
-## In Progress
-
-- None yet.
+- `/` landing page with two soft halves and Harsh in the middle
+- `/developer` calm page with an interactive request demo
+- `/designer` playful page with character, cups, posters on a line
+- Desktop and phone layouts
+- Second social media set, the seven-slide carousel `one-small-bug`
+- Mobile photography section on `/designer`: ten phone photos in
+  `public/projects/photos/nature`
+- Projects load from `content/projects.json`; `npm run add` fills it in
 
 ## Next Up
 
-- [First unit to build]
+- Add contact email and social links in `content/site.ts`
+- Add real developer projects and logos with `npm run add`
 
 ## Open Questions
 
-- [Any unresolved product or technical decisions]
+- Which MERN projects should be shown?
+- Which social profile URLs and contact email should be public?
 
 ## Architecture Decisions
 
-- [Decisions made that affect the system design or
-  data model — include why the decision was made]
-
-## Session Notes
-
-- [Context needed to resume work in the next session]
+- Projects live in `content/projects.json` and their files in
+  `public/projects`. The folder decides the section, and image sizes
+  are read from the files, so a poster needs only its location.
+- `lib/projects.ts` reads files once at module scope. Reading them
+  during rendering triggers a false warning in `next dev` 16.5.
+- Contact links and skills live in `content/site.ts`. Empty links and
+  empty sections stay hidden.
+- CSS animation plus small client components (`Mascot`, `LooseSticker`,
+  `RequestDemo`). GSAP ScrollTrigger is used in one place only: the
+  pinned social media section (`SocialShow`).
+- The first red and black design is in
+  `Data/website-v1-red-black.zip`.

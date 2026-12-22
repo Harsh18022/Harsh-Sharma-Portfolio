@@ -1,0 +1,79 @@
+.home {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--mist);
+}
+.home-defs { position: absolute; }
+
+.home-side { position: absolute; text-decoration: none; }
+.home-side > * { display: block; }
+.home-side .button { width: max-content; margin-top: 1.6rem; }
+.home-dev { inset: 0 50% 0 0; padding: 0 0 0 6vw; display: grid; align-content: center; }
+.home-design {
+  --button: var(--plum);
+  inset: 0 -8% 0 40%;
+  display: grid;
+  align-content: center;
+  padding-left: 24vw;
+  color: var(--plum);
+  background: var(--butter);
+  clip-path: url(#wave-side);
+  transition: translate 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.home-side .home-title { font-size: clamp(2.75rem, 5.6vw, 6.5rem); }
+.home-dev .home-title { font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+.home-design .home-title { font-size: clamp(3rem, 6.4vw, 7.5rem); }
+.home-design .bouncy-word { display: block; width: max-content; }
+.home-design .bouncy-word + .bouncy-word { margin: -0.08em 0 0; }
+.home-note { margin-top: 1rem; max-width: 19em; }
+
+.home-intro {
+  position: absolute;
+  inset: clamp(1.5rem, 4.5svh, 3rem) 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+.home-intro h1 { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 600; }
+.home-intro p { margin-top: 0.35rem; }
+
+.home-photo {
+  position: absolute;
+  bottom: -9svh;
+  left: 50%;
+  height: 80svh;
+  width: auto;
+  max-width: none;
+  margin-left: calc(80svh * 786 / 1484 / -2);
+  pointer-events: none;
+}
+
+/* Whichever side you lean towards gets a little more room */
+.home:has(.home-dev:is(:hover, :focus-visible)) .home-design { translate: 4.5% 0; }
+.home:has(.home-design:is(:hover, :focus-visible)) .home-design { translate: -4.5% 0; }
+.home-side:focus-visible { outline: none; }
+.home-side:focus-visible .button { outline: 3px solid var(--ink); outline-offset: 4px; }
+.home-side:hover .button { scale: 1.05; }
+
+@media (max-width: 760px) {
+  .home { min-height: 640px; }
+  .home-dev { inset: 0 0 46%; padding: 8.75rem 0 0 1.5rem; align-content: start; }
+  .home-dev .home-note { max-width: 9.5em; }
+  .home-side .button { margin-top: 1rem; }
+  .home-design {
+    z-index: 1;
+    inset: 49% 0 -6%;
+    align-content: center;
+    padding: 5% 1.5rem 6%;
+    clip-path: url(#wave-top);
+  }
+  .home-side .home-title { font-size: 2.6rem; }
+  .home-design .home-title { font-size: 3.4rem; }
+  .home-note { margin-top: 0.5rem; }
+  .home-intro { inset: 1.5rem 1.5rem auto; text-align: left; }
+  .home-intro p { max-width: 17em; }
+  .home-photo { left: auto; right: -2rem; bottom: 34%; height: 46svh; margin: 0; }
+  .home:has(.home-dev:is(:hover, :focus-visible)) .home-design { translate: 0 2%; }
+  .home:has(.home-design:is(:hover, :focus-visible)) .home-design { translate: 0 -2%; }
+}

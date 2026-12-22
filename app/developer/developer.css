@@ -1,0 +1,150 @@
+.dev {
+  --ink: var(--navy);
+  --button: var(--blue);
+  min-height: 100svh;
+  background: var(--mist);
+  color: var(--navy);
+}
+.dev main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.dev-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(5rem, 10vw, 9rem);
+}
+.dev-hero h1 {
+  font-size: clamp(2.2rem, 4.3vw, 4rem);
+  letter-spacing: -0.03em;
+}
+.dev-hero h1 span { display: block; }
+.dev-hero p { margin: 1.5rem 0 2rem; max-width: 30em; font-size: 1.2rem; color: var(--navy-soft); }
+
+/* The arch is shorter than the photo, so his head rises out of it */
+.dev-photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 400px);
+  aspect-ratio: 400 / 540;
+  overflow: hidden;
+  border-radius: 0 0 40px 40px;
+}
+.dev-photo::before {
+  content: "";
+  position: absolute;
+  inset: 13% 0 0;
+  border-radius: 999px 999px 40px 40px;
+  background: var(--mist-deep);
+}
+.dev-photo-img { position: absolute; top: 1%; left: 13%; width: 78%; max-width: none; }
+
+.dev-section { padding-bottom: clamp(5rem, 10vw, 9rem); }
+.dev-section > h2, .dev-footer h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); letter-spacing: -0.025em; }
+.dev-section > h2 { margin-bottom: 2.5rem; }
+
+.dev-projects { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.dev-projects li {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.dev-shot { display: block; overflow: hidden; border-radius: 24px; background: var(--mist-deep); }
+.dev-shot img { width: 100%; transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dev-projects li:hover .dev-shot img { scale: 1.025; }
+.dev-projects h3 { margin-bottom: 0.75rem; font-size: 1.6rem; letter-spacing: -0.02em; }
+.dev-projects h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.dev-projects li:not(:has(.dev-shot)) { grid-template-columns: minmax(0, 40rem); }
+.dev-projects dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; margin: 1.25rem 0 0; }
+.dev-projects dt { color: var(--navy-soft); }
+.dev-projects dd { margin: 0; }
+.dev-more { margin-top: 2rem; color: var(--navy-soft); }
+
+/* ---------- One request, there and back ---------- */
+
+.trip-stops {
+  --line: 48px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.trip-stops::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--line) - 1px);
+  left: 48px;
+  right: calc(33.333% - 48px);
+  border-top: 2px solid #b9cbe6;
+}
+.trip-stops > li { padding-right: 2.5rem; }
+.trip-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--stop);
+  transition: scale 0.5s var(--spring);
+}
+.trip-stops > li:nth-child(1) { --stop: #cfe0f8; }
+.trip-stops > li:nth-child(2) { --stop: #f6e6c6; }
+.trip-stops > li:nth-child(3) { --stop: #d3e8d2; }
+.trip-stops > li[data-active] .trip-icon { scale: 1.16; }
+.trip-icon svg { width: 44px; fill: none; stroke: var(--navy); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.trip-stops h3 { font-size: 1.25rem; }
+.trip-place { margin: 0.15rem 0 0.6rem; color: var(--navy-soft); }
+.trip-stops > .trip-dot {
+  position: absolute;
+  top: var(--line);
+  left: calc(48px + var(--at) * 33.333%);
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0;
+  transition: left 0.85s cubic-bezier(0.5, 0, 0.2, 1), top 0.85s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.3s;
+}
+.trip-stops > .trip-dot[data-on] { opacity: 1; }
+.trip-control { display: flex; align-items: center; gap: 1.5rem; margin-top: 2.75rem; min-height: 3.4rem; }
+.trip-control .button { flex: none; }
+.trip-control .button:disabled { cursor: default; opacity: 0.6; scale: 1; }
+
+.dev-about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem clamp(2rem, 6vw, 6rem); }
+.dev-about div { max-width: 36em; font-size: 1.2rem; }
+.dev-about p + p { margin-top: 1.1rem; }
+
+.dev-footer {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem;
+  border-radius: 48px 48px 0 0;
+  background: var(--mist-deep);
+  text-align: center;
+}
+.dev-footer p { max-width: 30em; font-size: 1.2rem; }
+
+@media (max-width: 760px) {
+  .dev-hero, .dev-projects li, .dev-about { grid-template-columns: minmax(0, 1fr); }
+  .dev-hero p { font-size: 1.1rem; }
+  .dev-photo { width: min(78%, 320px); }
+  .dev-section > h2 { margin-bottom: 1.5rem; }
+
+  .trip-stops { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 176px; }
+  .trip-stops::before { top: 40px; bottom: 136px; left: 39px; right: auto; border-top: 0; border-left: 2px solid #b9cbe6; }
+  .trip-stops > li { display: grid; grid-template-columns: 80px 1fr; align-items: start; gap: 1.25rem; padding: 0; }
+  .trip-icon { width: 80px; height: 80px; margin: 0; }
+  .trip-icon svg { width: 36px; }
+  .trip-stops > .trip-dot { left: 40px; top: calc(40px + var(--at) * 176px); }
+  .trip-control { flex-direction: column; align-items: start; gap: 1rem; margin-top: 0.5rem; min-height: 7.5rem; }
+}
