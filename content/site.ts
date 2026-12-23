@@ -14,7 +14,7 @@ export const site = {
 };
 
 export const socials: Social[] = [
-  { name: "LinkedIn", icon: "/art/linkedin.svg", href: "https://www.linkedin.com/in/harsh-kumar-sharma-a8a170205/" },
+  { name: "LinkedIn", icon: "/art/linkedin.svg", href: "https://www.linkedin.com/in/harsh-sharma-a8a170205/" },
   { name: "GitHub", icon: "/art/github.svg", href: "https://github.com/Harsh18022" },
   { name: "YouTube", icon: "/art/youtube.svg", href: "" },
   { name: "Instagram", icon: "/art/instagram.svg", href: "" },
