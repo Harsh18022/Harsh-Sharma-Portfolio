@@ -24,6 +24,7 @@
 }
 .dev-hero h1 span { display: block; }
 .dev-hero p { margin: 1.5rem 0 2rem; max-width: 30em; font-size: 1.2rem; color: var(--navy-soft); }
+.dev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
 
 /* The arch is shorter than the photo, so his head rises out of it */
 .dev-photo {
@@ -44,11 +45,11 @@
 .dev-photo-img { position: absolute; top: 1%; left: 13%; width: 78%; max-width: none; }
 
 .dev-section { padding-bottom: clamp(5rem, 10vw, 9rem); }
-.dev-section > h2, .dev-footer h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); letter-spacing: -0.025em; }
+.dev-section > h2, .dev-resume h2, .dev-footer h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); letter-spacing: -0.025em; }
 .dev-section > h2 { margin-bottom: 2.5rem; }
 
 .dev-projects { display: grid; gap: clamp(3rem, 6vw, 5rem); }
-.dev-projects li {
+.dev-projects > li {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   align-items: center;
@@ -56,13 +57,21 @@
 }
 .dev-shot { display: block; overflow: hidden; border-radius: 24px; background: var(--mist-deep); }
 .dev-shot img { width: 100%; transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.dev-projects li:hover .dev-shot img { scale: 1.025; }
+.dev-projects > li:hover .dev-shot img { scale: 1.025; }
 .dev-projects h3 { margin-bottom: 0.75rem; font-size: 1.6rem; letter-spacing: -0.02em; }
 .dev-projects h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-.dev-projects li:not(:has(.dev-shot)) { grid-template-columns: minmax(0, 40rem); }
-.dev-projects dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; margin: 1.25rem 0 0; }
-.dev-projects dt { color: var(--navy-soft); }
-.dev-projects dd { margin: 0; }
+.dev-projects > li:not(:has(.dev-shot)) { grid-template-columns: minmax(0, 40rem); }
+.dev-projects dl, .dev-paper dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; margin: 1.25rem 0 0; }
+.dev-highlights {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+.dev-highlights img { width: 100%; border-radius: 20px; }
+.dev-highlights h4 { margin: 1.1rem 0 0.35rem; font-size: 1.2rem; }
+.dev dt, .dev-soft { color: var(--navy-soft); }
+.dev dd { margin: 0; }
 .dev-more { margin-top: 2rem; color: var(--navy-soft); }
 
 /* ---------- One request, there and back ---------- */
@@ -119,7 +128,23 @@
 .trip-control .button { flex: none; }
 .trip-control .button:disabled { cursor: default; opacity: 0.6; scale: 1; }
 
-.dev-about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem clamp(2rem, 6vw, 6rem); }
+/* ---------- Heading on the left, what it holds on the right ---------- */
+
+.dev-split { display: grid; grid-template-columns: 1fr 1.6fr; align-items: baseline; gap: 1rem clamp(2rem, 6vw, 6rem); }
+
+.dev-paper h3 { max-width: 20em; font-size: 1.6rem; letter-spacing: -0.02em; }
+.dev-paper > p { margin-top: 1.1rem; max-width: 38em; }
+.dev-paper dl { margin-top: 1.75rem; }
+.dev-paper > .dev-file { margin-top: 1.75rem; }
+
+.dev-resume p { max-width: 20em; }
+.dev-resume h2 + p { margin: 1rem 0 1.75rem; font-size: 1.2rem; }
+.dev-resume .button + p { margin-top: 0.75rem; }
+.dev-record { display: grid; gap: 2.75rem; }
+.dev-record li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1.5rem; }
+.dev-record h3 { margin-bottom: 0.15rem; font-size: 1.25rem; line-height: 1.4; }
+.dev-record div > p:nth-of-type(n + 2) { margin-top: 0.6rem; max-width: 34em; }
+
 .dev-about div { max-width: 36em; font-size: 1.2rem; }
 .dev-about p + p { margin-top: 1.1rem; }
 
@@ -135,7 +160,20 @@
 .dev-footer p { max-width: 30em; font-size: 1.2rem; }
 
 @media (max-width: 760px) {
-  .dev-hero, .dev-projects li, .dev-about { grid-template-columns: minmax(0, 1fr); }
+  /* Swipe sideways, with the next one peeking in */
+  .dev-highlights {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 78%;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+  }
+  .dev-highlights li { scroll-snap-align: start; }
+  .dev-hero, .dev-projects > li, .dev-split, .dev-record li { grid-template-columns: minmax(0, 1fr); }
+  .dev-resume { margin-bottom: 2rem; }
   .dev-hero p { font-size: 1.1rem; }
   .dev-photo { width: min(78%, 320px); }
   .dev-section > h2 { margin-bottom: 1.5rem; }

@@ -71,9 +71,13 @@ if (project.type === "developer") {
   project.name = await askNeeded("What is the project called?");
   project.about = await askNeeded("What does it do? One or two lines.");
   project.stack = (await askNeeded("Which stack? Separate with commas, like: React, Express, MongoDB")).split(",").map((s) => s.trim()).filter(Boolean);
-  project.language = await askNeeded("Which language? For example: JavaScript");
-  const link = await ask("Link to the site or GitHub? Press Enter to skip.");
-  if (link) project.link = /^(https?:\/\/|\/)/.test(link) ? link : `https://${link}`;
+  const language = await ask("Which language? For example: JavaScript. Press Enter to skip.");
+  if (language) project.language = language;
+  const full = (link) => (/^(https?:\/\/|\/)/.test(link) ? link : `https://${link}`);
+  const link = await ask("Link to the live site? Press Enter to skip.");
+  if (link) project.link = full(link);
+  const code = await ask("GitHub link to the code? Press Enter to skip.");
+  if (code) project.code = full(code);
   const shot = await askFile("Screenshot? Drag the file here, or press Enter to skip.", image, true);
   if (shot) project.screenshot = bringIn(shot, "developer", project.name);
 } else {

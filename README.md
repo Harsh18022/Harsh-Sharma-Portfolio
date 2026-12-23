@@ -37,13 +37,18 @@ A developer project:
   "stack": ["React", "Express", "MongoDB"],
   "language": "JavaScript",
   "link": "https://example.com",
+  "code": "https://github.com/you/food-app",
   "screenshot": "developer/food-app.png"
 }
 ```
 
-`link` and `screenshot` are optional. Projects appear in the same order as the list. If you add images to a `social/` or `photos/` folder that is already on the site, save `content/projects.json` again to see them while `npm run dev` is running.
+`language`, `link`, `code` and `screenshot` are optional. To show up to three features under a project, add `highlights`, a list where each one has a `title`, an `about` and a `screenshot` (CollabBoard has an example). Projects appear in the same order as the list. If you add images to a `social/` or `photos/` folder that is already on the site, save `content/projects.json` again to see them while `npm run dev` is running.
 
 Your email, social links and skill levels are in `content/site.ts`.
+
+## Update your resume
+
+The resumes, research paper, certificate and internship letter are PDFs in `public/documents`. Replace a file and keep its name, and the site uses the new one. The text around them is in `content/resume.ts`.
 
 ## About the setup
 

@@ -32,6 +32,8 @@ Values live in `app/globals.css`. Each page sets `--ink` and
 
 - Designer sections are `.play-hill`: each one rolls over the last
 - `BouncyText` for sticker lettering, `Mascot` for the character
+- Developer sections after the demo are `.dev-split`: heading on the
+  left, content on the right, first lines on one baseline
 - `.prints` lays photos out in even rows, whatever their shape
 - The photo is `HarshPhoto` on every page, so it glides between them
 

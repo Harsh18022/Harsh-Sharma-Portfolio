@@ -3,14 +3,62 @@
   "projects": [
     {
       "type": "developer",
+      "name": "CollabBoard",
+      "about": "One task board that managers and their team share. When someone moves a task, it moves on every screen at once. Tasks can also wait for each other: one stays locked until the tasks before it are done, and a depth-first search stops chains that loop back on themselves. In December 2026 I redesigned every page and added the features below. The first version was tested with 10 people on 4 boards.",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.io",
+        "Groq AI"
+      ],
+      "language": "JavaScript",
+      "link": "https://collab-board-sigma.vercel.app/",
+      "code": "https://github.com/Harsh18022/CollabBoard",
+      "screenshot": "developer/collabboard-board.webp",
+      "highlights": [
+        {
+          "title": "Plan with AI",
+          "about": "Type a goal and get a list of tasks with priorities, due dates and who could do each one. Nothing goes on the board until you have checked it.",
+          "screenshot": "developer/collabboard-ai.webp"
+        },
+        {
+          "title": "Live chat and activity",
+          "about": "The team talks right next to the board, comments on single tasks, and can see who changed what and when.",
+          "screenshot": "developer/collabboard-chat.webp"
+        },
+        {
+          "title": "Calendar",
+          "about": "Due dates month by month. Finished, overdue and high priority tasks each get their own color.",
+          "screenshot": "developer/collabboard-calendar.webp"
+        }
+      ]
+    },
+    {
+      "type": "developer",
+      "name": "Workflow automation",
+      "about": "Three n8n workflows that do my small daily jobs. One sends 10 to 20 job emails a day from a Google Sheet, never twice to the same person, and about 1 in 10 gets a reply. One files the expenses I send on Telegram into Excel. One answers Instagram messages.",
+      "stack": [
+        "n8n",
+        "Docker",
+        "ngrok"
+      ],
+      "screenshot": "developer/workflow-automation.webp"
+    },
+    {
+      "type": "developer",
       "name": "This portfolio",
-      "about": "One site with two moods: a quiet side for code and a playful side for design. Built with server-rendered React and plain CSS animation, so it stays light.",
+      "about": "One site with two moods: a quiet side for code and a playful side for design. Built with server-rendered React, and most of the motion is plain CSS, so it stays light.",
       "stack": [
         "Next.js",
-        "React"
+        "React",
+        "GSAP"
       ],
       "language": "TypeScript and CSS",
       "link": "/",
+      "code": "https://github.com/Harsh18022/Harsh-Sharma-Portfolio",
       "screenshot": "developer/portfolio.webp"
     },
     {

@@ -191,9 +191,14 @@ section[id] { scroll-margin-top: 2rem; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
-@media (max-width: 760px) {
-  .nav { grid-template-columns: 1fr auto; gap: 1rem; padding: 1rem 1.25rem; }
+/* The links need room between the name and the switch */
+@media (max-width: 1000px) {
+  .nav { grid-template-columns: 1fr auto; }
   .nav-links { display: none; }
+}
+
+@media (max-width: 760px) {
+  .nav { gap: 1rem; padding: 1rem 1.25rem; }
   .nav-switch a { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
   .viewer { padding: 0.75rem 0.75rem 0.25rem; }
 }

@@ -7,13 +7,18 @@ import { Gallery } from "@/components/gallery";
 import { HarshPhoto } from "@/components/harsh-photo";
 import { LooseSticker } from "@/components/loose-sticker";
 import { Mascot } from "@/components/mascot";
+import { ResumeEnvelope } from "@/components/resume-envelope";
 import { SiteNav } from "@/components/site-nav";
 import { SocialShow } from "@/components/social-show";
+import { resumes } from "@/content/resume";
 import { designSkills } from "@/content/site";
+import { pdf } from "@/lib/documents";
 import { designWork } from "@/lib/projects";
 import "./designer.css";
 
 export const metadata: Metadata = { title: "Graphic designer" };
+
+const resume = pdf(resumes.designer);
 
 export default function DesignerPage() {
   const { sets, posters, videos, logos, photos } = designWork;
@@ -24,6 +29,7 @@ export default function DesignerPage() {
     { href: "#video", label: "Video", show: videos.length > 0 },
     { href: "#logos", label: "Logos", show: logos.length > 0 },
     { href: "#photography", label: "Photography", show: photos.length > 0 },
+    { href: "#resume", label: "Resume", show: true },
   ].filter((link) => link.show);
 
   return (
@@ -35,9 +41,14 @@ export default function DesignerPage() {
             <BouncyText text="Hello!" className="play-hello" />
             <span className="play-intro">I’m Harsh, a graphic designer who likes color.</span>
           </h1>
-          <a href={links[0]?.href} className="button">
-            See the work
-          </a>
+          <div className="play-actions">
+            <a href={links[0]?.href} className="button">
+              See the work
+            </a>
+            <a href={resume.href} download className="text-link">
+              Download my resume
+            </a>
+          </div>
           <Mascot className="play-peek" />
           <LooseSticker src="/art/tile-ps.svg" className="loose-ps" tilt={-10} />
           <LooseSticker src="/art/tile-ai.svg" className="loose-ai" tilt={8} />
@@ -131,6 +142,18 @@ export default function DesignerPage() {
             ))}
           </section>
         ) : null}
+
+        <section id="resume" className="play-hill play-resume">
+          <div className="play-side-text">
+            <h2>My resume</h2>
+            <p>One page with my design projects, tools and experience.</p>
+            <a href={resume.href} download className="button">
+              Download my resume
+            </a>
+            <p>{resume.note}</p>
+          </div>
+          <ResumeEnvelope href={resume.href} />
+        </section>
       </main>
 
       <footer className="play-hill play-thanks">

@@ -13,6 +13,10 @@ change.
 - `/developer` calm page with an interactive request demo
 - `/designer` playful page with character, cups, posters on a line
 - Desktop and phone layouts
+- Developer projects, a Research section and a Resume section with
+  experience, education and certificates
+- Resume download on both sides, each with its own PDF
+- Contact email, LinkedIn, GitHub and Behance
 - Second social media set, the seven-slide carousel `one-small-bug`
 - Mobile photography section on `/designer`: ten phone photos in
   `public/projects/photos/nature`
@@ -20,13 +24,12 @@ change.
 
 ## Next Up
 
-- Add contact email and social links in `content/site.ts`
-- Add real developer projects and logos with `npm run add`
+- Add YouTube and Instagram links in `content/site.ts`
+- Add logos with `npm run add`
 
 ## Open Questions
 
-- Which MERN projects should be shown?
-- Which social profile URLs and contact email should be public?
+- What is the public link to the research paper?
 
 ## Architecture Decisions
 
@@ -35,6 +38,8 @@ change.
   are read from the files, so a poster needs only its location.
 - `lib/projects.ts` reads files once at module scope. Reading them
   during rendering triggers a false warning in `next dev` 16.5.
+- PDFs live in `public/documents`; the text around them is in
+  `content/resume.ts`. A wrong file name stops the build.
 - Contact links and skills live in `content/site.ts`. Empty links and
   empty sections stay hidden.
 - CSS animation plus small client components (`Mascot`, `LooseSticker`,

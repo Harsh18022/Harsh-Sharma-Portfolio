@@ -9,15 +9,16 @@ export type Social = {
 
 export const site = {
   name: "Harsh Sharma",
-  /** Fill this in to show the "Email me" buttons. */
-  email: "",
+  /** Shown on the "Email me" buttons. Empty hides them. */
+  email: "hbharadwaj627@gmail.com",
 };
 
 export const socials: Social[] = [
-  { name: "LinkedIn", icon: "/art/linkedin.svg", href: "" },
+  { name: "LinkedIn", icon: "/art/linkedin.svg", href: "https://www.linkedin.com/in/harsh-kumar-sharma-a8a170205/" },
+  { name: "GitHub", icon: "/art/github.svg", href: "https://github.com/Harsh18022" },
   { name: "YouTube", icon: "/art/youtube.svg", href: "" },
   { name: "Instagram", icon: "/art/instagram.svg", href: "" },
-  { name: "Behance", icon: "/art/behance.svg", href: "" },
+  { name: "Behance", icon: "/art/behance.svg", href: "https://www.behance.net/harshbharadwaj1" },
 ];
 
 export const designSkills = [

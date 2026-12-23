@@ -17,10 +17,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // Browser extensions add their own attributes to <html> before React starts.
+    // This hides that warning for this one tag; everything inside is still checked.
     <html
       lang="en"
       className={`${poppins.variable} ${shrikhand.variable}`}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <body>{children}</body>
     </html>

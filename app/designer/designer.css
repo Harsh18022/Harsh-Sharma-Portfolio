@@ -32,7 +32,14 @@
 .play-hero h1 { display: grid; justify-items: center; }
 .play-hello { font-size: min(23vw, 31svh); }
 .play-intro { margin-top: 0.4em; font: 500 clamp(1.25rem, 2.1vw, 1.9rem) / 1.3 var(--text); }
-.play-hero .button { margin-top: 1.5rem; }
+.play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
 .play-peek {
   position: absolute;
   /* The hill hides his chin, never his eyes */
@@ -269,6 +276,29 @@
 .prints button:hover { scale: 1.04; rotate: -1.2deg; }
 .prints li:nth-child(even) button:hover { rotate: 1.2deg; }
 
+/* ---------- Resume ---------- */
+
+.play-resume {
+  --color: var(--sky);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+}
+.play-resume .button { margin-top: 1.75rem; }
+.envelope { justify-self: center; width: min(100%, 440px); }
+.envelope svg { width: 100%; overflow: visible; }
+.envelope-back { fill: #f5b7c1; stroke: #f5b7c1; stroke-width: 16; stroke-linejoin: round; }
+.envelope-front { fill: var(--blush); stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.envelope-sheet { transition: translate 0.45s var(--spring); }
+.envelope-sheet rect { fill: var(--cream); }
+.envelope-sheet path { fill: none; stroke-linecap: round; }
+.envelope-eyes { stroke: var(--plum); stroke-width: 6.4; }
+.envelope-name { stroke: var(--coral); stroke-width: 18; }
+.envelope-role { stroke: #c9b6f4; stroke-width: 11; }
+.envelope-text { stroke: #cfdcf3; stroke-width: 9; }
+.play-resume:has(.envelope:hover, .button:hover, .button:focus-visible) .envelope-sheet { translate: 0 -18px; }
+
 /* ---------- Thank you ---------- */
 
 .play-thanks {
@@ -317,6 +347,10 @@
     /* Photos come up slowly, like prints in a tray */
     .prints li { animation: develop linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
 
+    /* The resume slides out of its envelope */
+    .envelope { view-timeline: --envelope block; }
+    .envelope-sheet { animation: slide-out cubic-bezier(0.3, 0.7, 0.3, 1) both; animation-timeline: --envelope; animation-range: entry 60% cover 52%; }
+
     .cup-drink { animation: pour cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-timeline: --cups; animation-range: entry 40% cover 48%; }
     .cup-wave { animation: slosh linear both; animation-timeline: --cups; }
     .cups { view-timeline: --cups block; }
@@ -333,13 +367,14 @@
   100% { transform: rotate(-3deg); }
 }
 @keyframes develop { from { opacity: 0.25; filter: saturate(0) brightness(1.35); } }
+@keyframes slide-out { from { transform: translateY(112px); } }
 @keyframes pour { from { transform: translateY(var(--empty)); } }
 @keyframes slosh { from { transform: translateX(0); } to { transform: translateX(130px); } }
 
 /* ---------- Phones ---------- */
 
 @media (max-width: 760px) {
-  .play-hero { min-height: max(calc(100svh - 4.5rem), 600px); padding-top: 2.5rem; }
+  .play-hero { min-height: max(calc(100svh - 4.5rem), 640px); padding-top: 2.5rem; }
   .play-hello { font-size: 27vw; }
   .play-peek { width: 210px; margin-left: -105px; }
   .play-hint { inset: auto 0 calc(var(--hill) + 13.5rem); }
@@ -350,7 +385,7 @@
   .spark-2 { left: 9%; bottom: 40%; }
   .spark-3 { display: none; }
 
-  .play-about, .play-set, .play-video { grid-template-columns: minmax(0, 1fr); }
+  .play-about, .play-set, .play-video, .play-resume { grid-template-columns: minmax(0, 1fr); }
   .play-photo { width: 56%; order: 1; }
   .cups { justify-content: space-between; gap: 0.5rem; }
   .cup { width: 29%; }

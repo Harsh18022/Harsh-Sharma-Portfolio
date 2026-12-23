@@ -18,7 +18,7 @@
         },
         "if": { "properties": { "type": { "const": "developer" } } },
         "then": {
-          "required": ["name", "about", "stack", "language"],
+          "required": ["name", "about", "stack"],
           "additionalProperties": false,
           "properties": {
             "type": {},
@@ -29,11 +29,27 @@
               "items": { "type": "string" },
               "description": "Frameworks and tools, for example [\"React\", \"Express\", \"MongoDB\"]."
             },
-            "language": { "type": "string", "description": "For example \"JavaScript\" or \"TypeScript and CSS\"." },
-            "link": { "type": "string", "description": "Optional. Live site or GitHub link." },
+            "language": { "type": "string", "description": "Optional. For example \"JavaScript\" or \"TypeScript and CSS\"." },
+            "link": { "type": "string", "description": "Optional. The live site." },
+            "code": { "type": "string", "description": "Optional. GitHub link to the code." },
             "screenshot": {
               "type": "string",
               "description": "Optional. File inside public/projects, for example \"developer/food-app.png\"."
+            },
+            "highlights": {
+              "type": "array",
+              "description": "Optional. Up to three features to show under the project, each with its own picture.",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["title", "about", "screenshot"],
+                "additionalProperties": false,
+                "properties": {
+                  "title": { "type": "string", "description": "Name of the feature." },
+                  "about": { "type": "string", "description": "What it does, in one or two lines." },
+                  "screenshot": { "type": "string", "description": "File inside public/projects, ideally 1200 by 900." }
+                }
+              }
             }
           }
         },

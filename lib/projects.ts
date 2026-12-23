@@ -12,7 +12,9 @@ type Entry = {
   stack?: string[];
   language?: string;
   link?: string;
+  code?: string;
   screenshot?: string;
+  highlights?: { title: string; about: string; screenshot: string }[];
   // designer
   location?: string;
   tools?: string;
@@ -26,9 +28,11 @@ export type DeveloperProject = {
   name: string;
   about: string;
   stack: string[];
-  language: string;
+  language?: string;
   link?: string;
+  code?: string;
   screenshot?: Picture;
+  highlights: { title: string; about: string; screenshot: Picture }[];
 };
 
 const root = path.join(process.cwd(), "public", "projects");
@@ -82,15 +86,20 @@ function loadDeveloperProjects(): DeveloperProject[] {
   return entries()
     .filter(({ entry }) => entry.type === "developer")
     .map(({ entry, i }) => {
-      const { name, about, stack = [], language = "", link, screenshot } = entry;
+      const { name, about, stack = [], language, link, code, screenshot, highlights = [] } = entry;
       if (!name || !about) fail(i, 'a developer project needs a "name" and an "about".');
       return {
         name,
         about,
         stack,
-        language,
+        language: language || undefined,
         link: link || undefined,
+        code: code || undefined,
         screenshot: screenshot ? picture(tidy(screenshot), i) : undefined,
+        highlights: highlights.map((item) => ({
+          ...item,
+          screenshot: picture(tidy(item.screenshot), i),
+        })),
       };
     });
 }
