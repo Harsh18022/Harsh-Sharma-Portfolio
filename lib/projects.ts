@@ -18,12 +18,27 @@ type Entry = {
   // designer
   location?: string;
   tools?: string;
+  length?: string;
+  making?: { title: string; about: string };
 };
 
 export type Picture = { src: string; width: number; height: number };
 export type Work = Picture & { title: string; about?: string; tools?: string };
 export type PostSet = { title: string; about?: string; tools?: string; posts: Work[] };
 export type Video = { src: string; mime: string; title: string; about?: string; cover?: Picture };
+export type Film = {
+  title: string;
+  about?: string;
+  tools?: string;
+  length?: string;
+  src: string;
+  /** A lighter copy for phones. */
+  small?: string;
+  preview: string;
+  cover: Picture;
+  /** One place from one camera in different light. */
+  making?: { title: string; about: string; views: Work[] };
+};
 export type DeveloperProject = {
   name: string;
   about: string;
@@ -110,6 +125,7 @@ function loadDesignWork() {
   const videos: Video[] = [];
   const sets: PostSet[] = [];
   const photos: PostSet[] = [];
+  const films: Film[] = [];
 
   for (const { entry, i } of entries()) {
     if (entry.type === "developer") continue;
@@ -136,11 +152,14 @@ function loadDesignWork() {
       case "photos":
         photos.push({ title, about, tools, posts: postsIn(location, i) });
         break;
+      case "films":
+        films.push(film(location, i, title, entry));
+        break;
       default:
-        fail(i, `"${entry.location}" must start with posters/, videos/, logos/, social/ or photos/.`);
+        fail(i, `"${entry.location}" must start with films/, posters/, videos/, logos/, social/ or photos/.`);
     }
   }
-  return { posters, logos, videos, sets, photos };
+  return { films, posters, logos, videos, sets, photos };
 }
 
 /** A cover is any image next to the video with the same name. */
@@ -152,6 +171,26 @@ function video(location: string, i: number) {
   const base = location.slice(0, -ext.length);
   const cover = images.find((image) => existsSync(path.join(root, base + image)));
   return { src: url(location), mime, cover: cover ? picture(base + cover, i) : undefined };
+}
+
+/** A folder with film.mp4, preview.mp4 and cover.webp. film-small.mp4 and views/ are optional. */
+function film(folder: string, i: number, title: string, entry: Entry): Film {
+  const file = (name: string) => {
+    mustExist(`${folder}/${name}`, i);
+    return url(`${folder}/${name}`);
+  };
+  const { about, tools, length, making } = entry;
+  return {
+    title,
+    about,
+    tools,
+    length,
+    src: file("film.mp4"),
+    small: existsSync(path.join(root, folder, "film-small.mp4")) ? file("film-small.mp4") : undefined,
+    preview: file("preview.mp4"),
+    cover: picture(`${folder}/cover.webp`, i),
+    making: making ? { ...making, views: postsIn(`${folder}/views`, i) } : undefined,
+  };
 }
 
 /** Every image in the folder, in file name order. */

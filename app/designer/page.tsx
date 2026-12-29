@@ -3,8 +3,10 @@ import Link from "next/link";
 import { BouncyText } from "@/components/bouncy-text";
 import { ContactLinks } from "@/components/contact-links";
 import { DrinkCup } from "@/components/drink-cup";
+import { FilmScreen } from "@/components/film-screen";
 import { Gallery } from "@/components/gallery";
 import { HarshPhoto } from "@/components/harsh-photo";
+import { LightDial } from "@/components/light-dial";
 import { LooseSticker } from "@/components/loose-sticker";
 import { Mascot } from "@/components/mascot";
 import { ResumeEnvelope } from "@/components/resume-envelope";
@@ -21,9 +23,10 @@ export const metadata: Metadata = { title: "Graphic designer" };
 const resume = pdf(resumes.designer);
 
 export default function DesignerPage() {
-  const { sets, posters, videos, logos, photos } = designWork;
+  const { films, sets, posters, videos, logos, photos } = designWork;
   // A section, and its link, only exists when there is work to put in it.
   const links = [
+    { href: "#film", label: "Film", show: films.length > 0 },
     { href: "#social-media", label: "Social media", show: sets.length > 0 },
     { href: "#posters", label: "Posters", show: posters.length > 0 },
     { href: "#video", label: "Video", show: videos.length > 0 },
@@ -78,6 +81,32 @@ export default function DesignerPage() {
             </ul>
           </div>
         </section>
+
+        {films.length > 0 ? (
+          <section id="film" className="play-hill play-film">
+            {films.map((film) => (
+              <article key={film.src}>
+                <div className="film-title">
+                  <h2>{film.title}</h2>
+                  <div>
+                    {film.about ? <p>{film.about}</p> : null}
+                    {film.tools ? <p>Made with {film.tools}</p> : null}
+                  </div>
+                </div>
+                <FilmScreen film={film} />
+                {film.making ? (
+                  <div className="film-making">
+                    <div className="play-side-text">
+                      <h3>{film.making.title}</h3>
+                      <p>{film.making.about}</p>
+                    </div>
+                    <LightDial views={film.making.views} label={film.making.title} />
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </section>
+        ) : null}
 
         {sets.length > 0 ? (
           <section id="social-media" className="play-hill play-social">

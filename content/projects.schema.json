@@ -60,12 +60,20 @@
             "type": {},
             "location": {
               "type": "string",
-              "pattern": "^(posters|videos|logos|social|photos)/.+",
-              "description": "Path inside public/projects. The folder decides the section: \"posters/name.png\", \"videos/name.mp4\", \"logos/name.svg\", or a whole folder of images, \"social/set-name\" or \"photos/set-name\"."
+              "pattern": "^(films|posters|videos|logos|social|photos)/.+",
+              "description": "Path inside public/projects. The folder decides the section: \"posters/name.png\", \"videos/name.mp4\", \"logos/name.svg\", a folder of images, \"social/set-name\" \"photos/set-name\", or a film folder, \"films/film-name\"."
             },
             "name": { "type": "string", "description": "Optional. Taken from the file name if left out." },
             "about": { "type": "string", "description": "Optional. One line about the work." },
-            "tools": { "type": "string", "description": "Optional. For example \"Photoshop and Illustrator\"." }
+            "tools": { "type": "string", "description": "Optional. For example \"Photoshop and Illustrator\"." },
+            "length": { "type": "string", "description": "Films only. Running time, for example \"2:34\"." },
+            "making": {
+              "type": "object",
+              "description": "Films only. Text beside the pictures in the film's views folder.",
+              "required": ["title", "about"],
+              "additionalProperties": false,
+              "properties": { "title": { "type": "string" }, "about": { "type": "string" } }
+            }
           }
         }
       }

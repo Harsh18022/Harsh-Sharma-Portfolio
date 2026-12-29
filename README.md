@@ -12,6 +12,7 @@ By hand: put the file in a folder inside `public/projects`, then add a few lines
 
 | Folder | Shows up in |
 | --- | --- |
+| `films/film-name/` | Film, the big screen near the top. Needs `film.mp4` (under 100 MB), a short silent `preview.mp4` and `cover.webp`. `film-small.mp4` is a lighter copy for phones. Pictures in `views/` become a slider when the project has a `making` text. |
 | `posters/` | Posters, on the washing line |
 | `videos/` | Video. Add an image with the same name to use it as the cover. |
 | `logos/` | Logos. The section appears with the first logo. |

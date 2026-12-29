@@ -18,6 +18,9 @@ change.
 - Resume download on both sides, each with its own PDF
 - Contact email, LinkedIn, GitHub and Behance
 - Second social media set, the seven-slide carousel `one-small-bug`
+- Film section with Dream City: silent preview, the whole film on click,
+  and a slider through four renders of one harbor (`FilmScreen`,
+  `LightDial`)
 - Mobile photography section on `/designer`: ten phone photos in
   `public/projects/photos/nature`
 - Projects load from `content/projects.json`; `npm run add` fills it in

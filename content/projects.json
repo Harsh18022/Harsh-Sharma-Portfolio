@@ -63,6 +63,18 @@
     },
     {
       "type": "designer",
+      "location": "films/dream-city",
+      "name": "Dream City",
+      "about": "An animated short about one day in a little harbor town. The camera comes in from the sea in bright daylight, climbs the back lanes, and is still there when the lamps come on. The posters on the walls are made from my own photos.",
+      "tools": "Blender and Claude",
+      "length": "2:34",
+      "making": {
+        "title": "One harbor, four ways",
+        "about": "The camera stays in one spot. It starts with the bare model, then come color and sunlight, then sunset, and then every window lights up."
+      }
+    },
+    {
+      "type": "designer",
       "location": "social/matcha-cafe",
       "name": "Matcha café",
       "about": "Nine Instagram posts. One blue, a heavy script and black and white portraits hold the set together, so the green of the drinks stands out.",
